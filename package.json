@@ -2,7 +2,7 @@
   "name": "platform-prop-badges",
   "displayName": "Platform Prop Badges",
   "description": "Shows iOS/Android/Web icons before platform-specific property names in JS/TS (including JSX props).",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "publisher": "samirg1",
   "license": "MIT",
   "icon": "images/icon-128.png",
