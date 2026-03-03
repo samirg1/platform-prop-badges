@@ -1,0 +1,106 @@
+{
+  "name": "platform-prop-badges",
+  "displayName": "Platform Prop Badges",
+  "description": "Shows iOS/Android/Web icons before platform-specific property names in JS/TS (including JSX props).",
+  "version": "0.0.1",
+  "publisher": "samirg1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/samirg1/"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "platformPropBadges.refresh",
+        "title": "Platform Prop Badges: Refresh"
+      },
+      {
+        "command": "platformPropBadges.showLogs",
+        "title": "Platform Prop Badges: Show Logs"
+      }
+    ],
+    "configuration": {
+      "title": "Platform Prop Badges",
+      "properties": {
+        "platformPropBadges.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable platform badges for JS/TS property names, including JSX props."
+        },
+        "platformPropBadges.debounceMs": {
+          "type": "number",
+          "default": 300,
+          "minimum": 50,
+          "description": "How long to wait before recomputing badges after edits."
+        },
+        "platformPropBadges.scanScope": {
+          "type": "string",
+          "default": "paddedVisible",
+          "enum": [
+            "paddedVisible",
+            "file"
+          ],
+          "description": "Choose whether to scan around the visible editor ranges or the whole file."
+        },
+        "platformPropBadges.visiblePaddingLines": {
+          "type": "number",
+          "default": 120,
+          "minimum": 0,
+          "description": "When scanScope is paddedVisible, include this many lines above and below each visible range."
+        },
+        "platformPropBadges.loadingRetryMs": {
+          "type": "number",
+          "default": 700,
+          "minimum": 100,
+          "description": "Retry delay when hover docs are still in a temporary loading state."
+        },
+        "platformPropBadges.maxLoadingRetries": {
+          "type": "number",
+          "default": 8,
+          "minimum": 0,
+          "description": "Maximum automatic retries for loading hover docs before giving up."
+        },
+        "platformPropBadges.debugLogs": {
+          "type": "boolean",
+          "default": true,
+          "description": "Write verbose extension diagnostics to the \"Platform Prop Badges\" output channel."
+        },
+        "platformPropBadges.debugAlwaysShowBadge": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show a test icon before every detected candidate so you can verify decorations are running."
+        },
+        "platformPropBadges.debugShowActivationToast": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show an activation toast whenever the extension host starts."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.7.1",
+    "typescript": "^5.4.5"
+  }
+}

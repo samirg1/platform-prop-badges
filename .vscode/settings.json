@@ -1,0 +1,7 @@
+{
+    "platformPropBadges.enabled": true,
+    "platformPropBadges.debounceMs": 300,
+    "platformPropBadges.debugLogs": true,
+    "platformPropBadges.debugAlwaysShowBadge": false,
+    "platformPropBadges.debugShowActivationToast": true
+}
