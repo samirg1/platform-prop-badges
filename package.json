@@ -4,12 +4,14 @@
   "description": "Shows iOS/Android/Web icons before platform-specific property names in JS/TS (including JSX props).",
   "version": "0.0.1",
   "publisher": "samirg1",
+  "license": "MIT",
+  "icon": "images/icon-128.png",
   "engines": {
     "vscode": "^1.85.0"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/samirg1/"
+    "url": "https://github.com/samirg1/platform-prop-badges"
   },
   "categories": [
     "Other"

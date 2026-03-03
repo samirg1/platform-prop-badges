@@ -1,45 +1,51 @@
 # Platform Prop Badges
 
-A VS Code extension that adds a small icon before property names when they appear to be platform-specific.
+![Visual Studio Marketplace Downloads](https://img.shields.io/visual-studio-marketplace/d/samirg1.platform-prop-badges?color=blue&style=flat-square) ![Visual Studio Marketplace Version](https://img.shields.io/visual-studio-marketplace/v/samirg1.platform-prop-badges?style=flat-square) ![Visual Studio Marketplace Rating (Stars)](https://img.shields.io/visual-studio-marketplace/stars/samirg1.platform-prop-badges?style=flat-square)
 
-- `🍎` for iOS-only props
-- `🤖` for Android-only props
-- `🌐` for Web-only props
+A VS Code extension that adds platform badges before property names when docs indicate they are platform-specific.
 
-The platform badges are rendered with SVG files via `before.contentIconPath` (not emoji text).
+## Badge Legend
 
-The extension inspects hover/JSDoc text from IntelliSense (`vscode.executeHoverProvider`) and looks for:
+| Badge | Meaning |
+| --- | --- |
+| <img src="./images/badges/ios.png" alt="iOS" width="20" /> | iOS-only |
+| <img src="./images/badges/android.png" alt="Android" width="20" /> | Android-only |
+| <img src="./images/badges/web.png" alt="Web" width="20" /> | Web-only |
+
+## Example
+![Platform Prop Badges Example](./images/example.png)
+
+## How Detection Works
+
+The extension uses IntelliSense hover/JSDoc (`vscode.executeHoverProvider`) and detects platform specificity from:
 
 - `@platform ios|android|web`
-- Phrases like `ios only`, `android only`, `web only`
+- markdown variants such as `*@platform* - android` or `*@platform* — android`
+- phrases like `ios only`, `android only`, `web only`
 
-If hover text is still a temporary placeholder like `(loading...)`, the extension retries automatically until docs are ready (or retry limit is reached).
+If hover text is temporarily unresolved (for example `(loading...)`), the extension retries automatically.
 
-Detection targets:
+## What Gets Scanned
 
-- JSX/TSX props in usage sites.
-- JS/TS property declarations discovered via document symbols (for example interface/type/class/object properties).
+- JSX/TSX prop usages.
+- JS/TS property declarations discovered from document symbols (for example interface/type/class/object members).
+- Function-valued members when exposed as symbol kind `Method`.
 
-Scan behavior:
+## Scan Scope
 
-- `scanScope = "paddedVisible"` scans the visible ranges plus configurable context lines.
-- `scanScope = "file"` scans the whole file and avoids scroll-driven recomputes.
+- `scanScope = "paddedVisible"`: scans visible ranges plus `visiblePaddingLines` above and below.
+- `scanScope = "file"`: scans the full file and avoids frequent scroll-driven recomputes.
 
-## Debug Visibility
+## Commands
 
-To make startup and execution obvious while debugging:
-
-- A toast appears on activation: `Platform Prop Badges activated.`
-- Optional test badge `🧪` can be enabled to appear before every detected candidate.
-- Verbose logs are written to the `Platform Prop Badges` output channel.
-
-Use command: `Platform Prop Badges: Show Logs`.
+- `Platform Prop Badges: Refresh`
+- `Platform Prop Badges: Show Logs`
 
 ## Settings
 
 - `platformPropBadges.enabled` (default: `true`)
 - `platformPropBadges.debounceMs` (default: `300`)
-- `platformPropBadges.scanScope` (default: `"paddedVisible"`, options: `"paddedVisible" | "file"`)
+- `platformPropBadges.scanScope` (default: `"paddedVisible"`; options: `"paddedVisible" | "file"`)
 - `platformPropBadges.visiblePaddingLines` (default: `120`)
 - `platformPropBadges.loadingRetryMs` (default: `700`)
 - `platformPropBadges.maxLoadingRetries` (default: `8`)
@@ -47,13 +53,8 @@ Use command: `Platform Prop Badges: Show Logs`.
 - `platformPropBadges.debugAlwaysShowBadge` (default: `false`)
 - `platformPropBadges.debugShowActivationToast` (default: `true`)
 
-## Command
+## License And Assets
 
-- `Platform Prop Badges: Refresh`
-- `Platform Prop Badges: Show Logs`
-
-## Notes
-
-- Targets JavaScript/TypeScript files (including React JSX/TSX).
-- Detection is heuristic-based and depends on language-server hover text quality.
-- `assets/ios.svg`, `assets/android.svg`, and `assets/web.svg` are derived from Font Awesome Free icons (CC BY 4.0).
+- Extension code: MIT ([LICENSE](./LICENSE)).
+- Badge source icons in `assets/` are derived from Font Awesome Free icons (CC BY 4.0).
+- README badge previews in `images/badges/` are PNG exports of those same icons (VS Code Marketplace blocks SVG files in README content).
